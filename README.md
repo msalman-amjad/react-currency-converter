@@ -1,16 +1,18 @@
-# React + Vite
+# React Currency Converter
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A small React and Vite app that converts an amount between currencies. Choose the source and destination currencies, enter an amount, and convert or swap the pair.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Use Node.js 22.12 or newer and npm.
 
-## React Compiler
+```sh
+npm ci
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Open the URL printed by Vite. Run `npm run build` to generate the static build, `npm run preview` to preview it, or `npm run lint` to check the source.
 
-## Expanding the ESLint configuration
+## How rates are loaded
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+[useCurrencyInfo.js](src/hooks/useCurrencyInfo.js) fetches rates from the public [Currency API dataset](https://github.com/fawazahmed0/exchange-api) via jsDelivr. Conversions require internet access and use the returned reference rates. [App.jsx](src/App.jsx) manages the selected currencies and amounts.
